@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character - Seraphina Author</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Mencegah scrollbar bawaan */
+        html {
+            scrollbar-width: none;
+        }
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f7f7f7;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #111;
+        }
+
+        /* HEADER HALAMAN KARAKTER */
+        .character-page-header {
+            text-align: center;
+            padding: 30px 15px 10px 15px;
+        }
+
+        .subtitle-top {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #555;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .main-title {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: #111;
+            margin: 0;
+        }
+
+        .main-title span {
+            color: #ff3366;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            color: #777;
+            margin-top: 6px;
+        }
+
+        .breadcrumb a {
+            color: #777;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: #ff3366;
+        }
+
+        .breadcrumb span {
+            color: #ff3366;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* TOMBOL KATEGORI FILTER */
+        .category-filter {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #333;
+            text-decoration: none;
+        }
+
+        .filter-btn.active {
+            background-color: #ff3366;
+            color: white;
+            border-color: #ff3366;
+            box-shadow: 0 4px 12px rgba(255, 51, 102, 0.3);
+        }
+
+        .filter-btn:hover {
+            border-color: #ff3366;
+            color: #ff3366;
+        }
+
+        /* GRID KARTU KARAKTER (DESKTOP-FIRST AGAR LAPTOP TETAP 4 KOLOM) */
+        .character-container {
+            max-width: 1100px;
+            margin: 0 auto 50px auto;
+            padding: 0 15px;
+        }
+
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* Laptop: 4 Kolom */
+            gap: 25px;
+        }
+
+        /* RESPONSIVE LAYAR (MEDIA QUERIES UNTUK TABLET & HP) */
+        @media screen and (max-width: 1024px) {
+            .character-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            .character-grid {
+                grid-template-columns: repeat(2, 1fr); /* HP: 2 Kolom pas */
+                gap: 15px;
+            }
+        }
+
+        .character-item {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        /* BINGKAI MERAH KARTU */
+        .character-card {
+            background: #ffffff;
+            border: 6px solid #ff3366;
+            position: relative;
+            padding: 4px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .character-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(255, 51, 102, 0.2);
+        }
+
+        /* ORNAMEN BINTANG KECIL */
+        .corner-star {
+            position: absolute;
+            color: #ff3366;
+            font-size: 18px;
+            font-weight: bold;
+            line-height: 1;
+            z-index: 2;
+        }
+
+        .star-top-left { top: 3px; left: 4px; }
+        .star-bottom-right { bottom: 3px; right: 4px; }
+
+        /* AREA FOTO RASIO 3:4 DI LAPTOP */
+        .character-img-wrapper {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            background-color: #eaeaea;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .character-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* NAMA KARAKTER DI BAWAH KARTU */
+        .character-name {
+            margin-top: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #111;
+            letter-spacing: 0.3px;
+            line-height: 1.3;
+            text-align: center;
+        }
+
+        /* TAMPILAN DETAIL KARAKTER */
+        .character-detail {
+            display: none;
+            grid-template-columns: 240px 270px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .character-detail.active {
+            display: grid;
+        }
+
+        @media screen and (max-width: 900px) {
+            .character-detail.active {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .detail-sidebar {
+            background: #fff;
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eee;
+        }
+
+        .detail-sidebar h3 {
+            margin: 0 0 12px 0;
+            font-size: 15px;
+            font-weight: 800;
+            color: #111;
+        }
+
+        .detail-search {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 9px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 12px;
+            margin-bottom: 12px;
+            outline: none;
+        }
+
+        .detail-search:focus {
+            border-color: #ff3366;
+        }
+
+        .detail-name-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            max-height: 280px;
+            overflow-y: auto;
+        }
+
+        .detail-name-list li {
+            padding: 9px 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 1px solid #f2f2f2;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .detail-name-list li:hover,
+        .detail-name-list li.active {
+            background: #fff0f5;
+            color: #ff3366;
+        }
+
+        .detail-poster {
+            background: #ff3366;
+            border-radius: 10px;
+            padding: 12px;
+            color: #fff;
+            box-shadow: 0 10px 24px rgba(255, 51, 102, 0.25);
+        }
+
+        .detail-poster-img-wrap {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            border-radius: 6px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .detail-poster-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .detail-poster-category {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        .detail-poster-name {
+            font-size: 18px;
+            font-weight: 800;
+            margin-top: 2px;
+            line-height: 1.25;
+        }
+
+        .detail-info-top-label {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #777;
+            text-transform: uppercase;
+        }
+
+        .detail-info-title {
+            font-size: 26px;
+            font-weight: 900;
+            color: #ff3366;
+            margin: 4px 0 18px 0;
+            line-height: 1.2;
+        }
+
+        .detail-info-title span {
+            color: #444;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .detail-bio-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        @media screen and (max-width: 600px) {
+            .detail-bio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .detail-bio-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 16px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+            border: 1px solid #eee;
+        }
+
+        .detail-bio-item {
+            margin-bottom: 12px;
+        }
+
+        .detail-bio-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .detail-bio-label {
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 3px;
+        }
+
+        .detail-bio-value {
+            font-size: 15px;
+            font-weight: 700;
+            color: #111;
+        }
+
+        .detail-back-btn {
+            width: 100%;
+            padding: 13px 18px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #ff7aa2, #ff3366);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(255, 51, 102, 0.28);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .detail-back-btn:hover {
+            opacity: 0.94;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" style="background: white; border-bottom: 1px solid #eee;">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="hamburger" onclick="toggleSidebar()" style="color: #111;">&#9776;</div>
+                <div class="logo">
+                    <a href="index.html" style="color: #111;">NUR SHAFIRA <span style="color: #ff3366;">PRABU WASISTHA</span></a>
+                </div>
+            </div>
+
+            <div class="nav-right" style="display: flex; gap: 10px; align-items: center;">
+                <a href="login.html" class="btn-login" style="color: #ff3366; border: 2px solid #ff3366;">LOGIN</a>
+                <a href="https://wattpad.com" target="_blank" class="btn-wattpad" style="background: #ff3366; color: white;">WATTPAD PROFILE</a>
+            </div>
+        </div>
+    </nav>
+
+    <div id="mySidebar" class="sidebar">
+        <span class="close-btn" onclick="toggleSidebar()">&times;</span>
+        <ul class="sidebar-menu">
+            <li><a href="index.html" onclick="toggleSidebar()">HOME</a></li>
+            <li><a href="chapters.html" onclick="toggleSidebar()">CHAPTERS</a></li>
+            <li><a href="character.html" class="active" onclick="toggleSidebar()">CHARACTER</a></li>
+            <li><a href="login.html" onclick="toggleSidebar()">LOGIN</a></li>
+        </ul>
+    </div>
+    <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <div class="character-page-header">
+        <div class="subtitle-top">PROFIL LENGKAP</div>
+        <h1 class="main-title">PARTNER <span>KERJA</span></h1>
+        <div class="breadcrumb"><a href="index.html">Home</a> • <span onclick="showGridMode()">Character</span></div>
+    </div>
+
+    <div class="category-filter">
+        <button type="button" class="filter-btn active" data-category="all">Semua Karakter</button>
+        <button type="button" class="filter-btn" data-category="Teman Kelas">Teman Kelas</button>
+        <button type="button" class="filter-btn" data-category="Komunitas">Komunitas</button>
+        <button type="button" class="filter-btn" data-category="Teman Antar Pulau">Teman Antar Pulau</button>
+    </div>
+
+    <div class="character-container">
+        <div class="character-grid" id="characterGrid">
+
+            <div class="character-item"
+                 data-id="nalandra"
+                 data-category="Teman Kelas"
+                 data-nickname="Nalan"
+                 data-birth="1 September 2008"
+                 data-height="168"
+                 data-blood="B"
+                 data-zodiac="Virgo">
+                <div class="character-card">
+                    <span class="corner-star star-top-left">✦</span>
+                    <div class="character-img-wrapper">
+                        <img src="https://i.pinimg.com/736x/4d/7e/f1/4d7ef1ad77df851de3674ac6cc7487ab.jpg" alt="Nalandra Wardhana Alana" class="character-img">
+                    </div>
+                    <span class="corner-star star-bottom-right">✦</span>
+                </div>
+                <div class="character-name">Nalandra Wardhana Alana</div>
+            </div>
+
+            <div class="character-item"
+                 data-id="michelle"
+                 data-category="Teman Kelas"
+                 data-nickname="Michelle"
+                 data-birth="23 Januari 2009"
+                 data-height="170"
+                 data-blood="A"
+                 data-zodiac="Pisces">
+                <div class="character-card">
+                    <span class="corner-star star-top-left">✦</span>
+                    <div class="character-img-wrapper">
+                        <img src="https://i.pinimg.com/736x/a3/21/9d/a3219da5af9fac3ed9efe45096377839.jpg" alt="Michelle Levian Christian" class="character-img">
+                    </div>
+                    <span class="corner-star star-bottom-right">✦</span>
+                </div>
+                <div class="character-name">Michelle Levian Christian</div>
+            </div>
+
+            <div class="character-item"
+                 data-id="oline"
+                 data-category="Komunitas"
+                 data-nickname="Oline"
+                 data-birth="09 November 2006"
+                 data-height="170"
+                 data-blood="O"
+                 data-zodiac="Pisces">
+                <div class="character-card">
+                    <span class="corner-star star-top-left">✦</span>
+                    <div class="character-img-wrapper">
+                        <img src="https://i.pinimg.com/736x/e1/20/58/e1205858daa787eadb90ca052307b57a.jpg" alt="Oline Manuel Cornelios" class="character-img">
+                    </div>
+                    <span class="corner-star star-bottom-right">✦</span>
+                </div>
+                <div class="character-name">Oline Manuel Cornelios</div>
+            </div>
+
+            <div class="character-item"
+                 data-id="auwian"
+                 data-category="Teman Antar Pulau"
+                 data-nickname="Auwian"
+                 data-birth="12 April 2008"
+                 data-height="168"
+                 data-blood="B"
+                 data-zodiac="Virgo">
+                <div class="character-card">
+                    <span class="corner-star star-top-left">✦</span>
+                    <div class="character-img-wrapper">
+                        <img src="https://i.pinimg.com/736x/41/6f/72/416f72c30a03acf4ad88b644ab437930.jpg" alt="Auwian Christian Irine" class="character-img">
+                    </div>
+                    <span class="corner-star star-bottom-right">✦</span>
+                </div>
+                <div class="character-name">Auwian Christian Irine</div>
+            </div>
+
+            <div class="character-item"
+                 data-id="kaelan"
+                 data-category="Komunitas"
+                 data-nickname="Kaelan"
+                 data-birth="15 Maret 2007"
+                 data-height="165"
+                 data-blood="A"
+                 data-zodiac="Pisces">
+                <div class="character-card">
+                    <span class="corner-star star-top-left">✦</span>
+                    <div class="character-img-wrapper">
+                        <img src="https://i.pinimg.com/736x/2d/ed/bf/2dedbfa6e0134d704200bb150f8cb097.jpg" alt="Kaelan Kusjanto" class="character-img">
+                    </div>
+                    <span class="corner-star star-bottom-right">✦</span>
+                </div>
+                <div class="character-name">Kaelan Kusjanto</div>
+            </div>
+
+            <div class="character-item"
+                 data-id="evodie"
+                 data-category="Teman Antar Pulau"
+                 data-nickname="Evodie"
+                 data-birth="25 Desember 2008"
+                 data-height="168"
+                 data-blood="B"
+                 data-zodiac="Virgo">
+                <div class="character-card">
+                    <span class="corner-star star-top-left">✦</span>
+                    <div class="character-img-wrapper">
+                        <img src="https://i.pinimg.com/736x/fa/9e/bc/fa9ebc1067ea078b03fb338fe5f6aa22.jpg" alt="Evodie Jemima" class="character-img">
+                    </div>
+                    <span class="corner-star star-bottom-right">✦</span>
+                </div>
+                <div class="character-name">Evodie Jemima</div>
+            </div>
+
+        </div>
+
+        <div class="character-detail" id="characterDetail">
+            <div class="detail-sidebar">
+                <h3>Daftar Karakter</h3>
+                <input type="text" id="detailSearchInput" class="detail-search" placeholder="Cari karakter berdasarkan nama...">
+                <ul class="detail-name-list" id="detailNameList"></ul>
+            </div>
+
+            <div class="detail-poster">
+                <div class="detail-poster-img-wrap">
+                    <img id="detailImg" src="" alt="Foto Karakter">
+                </div>
+                <div class="detail-poster-category" id="detailPosterCategory">KATEGORI</div>
+                <div class="detail-poster-name" id="detailPosterName">Nama Karakter</div>
+            </div>
+
+            <div class="detail-info">
+                <div class="detail-info-top-label" id="detailTopLabel">PARTNER KERJA</div>
+                <h2 class="detail-info-title" id="detailTitle">Nama Karakter <span>(Panggilan)</span></h2>
+
+                <div class="detail-bio-grid">
+                    <div class="detail-bio-card">
+                        <div class="detail-bio-item">
+                            <div class="detail-bio-label">Tanggal Lahir:</div>
+                            <div class="detail-bio-value" id="detailBirth">-</div>
+                        </div>
+                        <div class="detail-bio-item">
+                            <div class="detail-bio-label">Tinggi:</div>
+                            <div class="detail-bio-value" id="detailHeight">-</div>
+                        </div>
+                        <div class="detail-bio-item">
+                            <div class="detail-bio-label">Golongan Darah:</div>
+                            <div class="detail-bio-value" id="detailBlood">-</div>
+                        </div>
+                    </div>
+
+                    <div class="detail-bio-card">
+                        <div class="detail-bio-item">
+                            <div class="detail-bio-label">Horoskop:</div>
+                            <div class="detail-bio-value" id="detailZodiac">-</div>
+                        </div>
+                        <div class="detail-bio-item">
+                            <div class="detail-bio-label">Kategori:</div>
+                            <div class="detail-bio-value" id="detailCategory">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="detail-back-btn" id="backToGridBtn">← Kembali ke Semua Karakter</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        (function () {
+            const filterButtons = document.querySelectorAll('.category-filter .filter-btn');
+            const characterItems = Array.from(document.querySelectorAll('#characterGrid .character-item'));
+            const characterGrid = document.getElementById('characterGrid');
+            const characterDetail = document.getElementById('characterDetail');
+            const detailNameList = document.getElementById('detailNameList');
+            const detailSearchInput = document.getElementById('detailSearchInput');
+            const backToGridBtn = document.getElementById('backToGridBtn');
+
+            let activeCategory = 'all';
+
+            function getItemData(item) {
+                const nameEl = item.querySelector('.character-name');
+                const imgEl = item.querySelector('.character-img');
+                return {
+                    id: item.dataset.id,
+                    name: nameEl ? nameEl.textContent.trim() : 'Karakter',
+                    img: imgEl ? imgEl.getAttribute('src') : '',
+                    category: item.dataset.category || 'Umum',
+                    nickname: item.dataset.nickname || '',
+                    birth: item.dataset.birth || '-',
+                    height: item.dataset.height || '-',
+                    blood: item.dataset.blood || '-',
+                    zodiac: item.dataset.zodiac || '-'
+                };
+            }
+
+            function applyCategoryFilter(category) {
+                activeCategory = category;
+                characterItems.forEach((item) => {
+                    const itemCategory = item.dataset.category;
+                    const match = category === 'all' || itemCategory === category;
+                    item.style.display = match ? '' : 'none';
+                });
+            }
+
+            function buildSidebarList(selectedId) {
+                detailNameList.innerHTML = '';
+                characterItems.forEach((item) => {
+                    const data = getItemData(item);
+                    const li = document.createElement('li');
+                    li.textContent = data.name;
+                    li.dataset.nameLower = data.name.toLowerCase();
+                    if (data.id === selectedId) {
+                        li.classList.add('active');
+                    }
+                    li.addEventListener('click', () => openCharacterDetail(item));
+                    detailNameList.appendChild(li);
+                });
+                filterSidebarNames();
+            }
+
+            function filterSidebarNames() {
+                const query = detailSearchInput.value.trim().toLowerCase();
+                const items = detailNameList.querySelectorAll('li');
+                items.forEach((li) => {
+                    li.style.display = li.dataset.nameLower.includes(query) ? '' : 'none';
+                });
+            }
+
+            function openCharacterDetail(item) {
+                const data = getItemData(item);
+
+                characterGrid.style.display = 'none';
+                characterDetail.classList.add('active');
+
+                document.getElementById('detailImg').src = data.img;
+                document.getElementById('detailImg').alt = data.name;
+                document.getElementById('detailPosterCategory').textContent = data.category;
+                document.getElementById('detailPosterName').textContent = data.name;
+                document.getElementById('detailTopLabel').textContent = data.category.toUpperCase();
+
+                const titleEl = document.getElementById('detailTitle');
+                if (data.nickname) {
+                    titleEl.innerHTML = `${data.name} <span>(${data.nickname})</span>`;
+                } else {
+                    titleEl.textContent = data.name;
+                }
+
+                document.getElementById('detailBirth').textContent = data.birth;
+                document.getElementById('detailHeight').textContent = data.height;
+                document.getElementById('detailBlood').textContent = data.blood;
+                document.getElementById('detailZodiac').textContent = data.zodiac;
+                document.getElementById('detailCategory').textContent = data.category;
+
+                detailSearchInput.value = '';
+                buildSidebarList(data.id);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function showGridMode() {
+                characterDetail.classList.remove('active');
+                characterGrid.style.display = '';
+                applyCategoryFilter(activeCategory);
+            }
+
+            window.showGridMode = showGridMode;
+
+            filterButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    filterButtons.forEach((b) => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const selectedCategory = btn.dataset.category || 'all';
+                    showGridMode();
+                    applyCategoryFilter(selectedCategory);
+                });
+            });
+
+            characterItems.forEach((item) => {
+                item.addEventListener('click', () => openCharacterDetail(item));
+            });
+
+            detailSearchInput.addEventListener('input', filterSidebarNames);
+            backToGridBtn.addEventListener('click', showGridMode);
+        })();
+    </script>
+</body>
+</html>

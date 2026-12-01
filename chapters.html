@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapters - Seraphina Author</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVIGASI & SIDEBAR (Harus selalu ada di setiap halaman) -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="hamburger" onclick="toggleSidebar()">&#9776;</div>
+                <div class="logo">
+                    <a href="index.html">NUR SHAFIRA <span>PRABU WASISTHA</span></a>
+                </div>
+            </div>
+            
+            <!-- Ini bagian yang baru ditambahkan -->
+            <div class="nav-right" style="display: flex; gap: 10px; align-items: center;">
+                <a href="login.html" class="btn-login">LOGIN</a>
+                <a href="https://wattpad.com" target="_blank" class="btn-wattpad">WATTPAD PROFILE</a>
+            </div>
+            
+        </div>
+    </nav>
+
+    <!-- SIDEBAR -->
+    <div id="mySidebar" class="sidebar">
+        <span class="close-btn" onclick="toggleSidebar()">&times;</span>
+        <ul class="sidebar-menu">
+            <li><a href="index.html" onclick="toggleSidebar()">HOME</a></li>
+            <!-- class="active" dipasang di menu CHAPTER -->
+            <li><a href="chapters.html" class="active" onclick="toggleSidebar()">CHAPTERS</a></li>
+            <li><a href="character.html" onclick="toggleSidebar()">CHARACTER</a></li>
+            <li><a href="login.html" onclick="toggleSidebar()">LOGIN</a></li>
+        </ul>
+    </div>
+    <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- KONTEN HALAMAN CHAPTER -->
+    <section class="section-container">
+        <h2 class="section-title">CHAPTERS <span>/ DAFTAR PROJECT</span></h2>
+        <div class="chapter-grid">
+            
+            <div class="chapter-card">
+                <span class="chapter-number">CHAPTER 01</span>
+                <h3>Wattpad Web</h3>
+                <p class="chapter-desc">Berisi Informasi Tentang Kumpulan Cerita Wattpad Saya Seperti <i>Kilau dan Debu S1</i>, <i>Kilau dan Debu S2</i>, <i>Rema dan Hening</i>, dan lain lainnya.</p>
+                <a href="https://github.com/shafiraaelivia1712/Wattpad-Web" class="read-more">Open Project One &rarr;</a>
+            </div>
+
+            <div class="chapter-card">
+                <span class="chapter-number">CHAPTER 02</span>
+                <h3>Symphony Sketchpad</h3>
+                <p class="chapter-desc">Sebuah Project Hiburan Berbasis Website Berupa Sebuah Tempat Melukis Yang Bisa Membunyikan Sebuah Suara</p>
+                <a href="https://github.com/shafiraaelivia1712/Symphony-Sketchpad" class="read-more">Open Project Two &rarr;</a>
+            </div>
+
+            <div class="chapter-card">
+                <span class="chapter-number">CHAPTER 03</span>
+                <h3>Game FlyingBird</h3>
+                <p class="chapter-desc">Sebuah Project Permainan yang Memungkinkan Pemain untuk Menerbangkan Burung dan Menghindari Rintihan</p>
+                <a href="https://github.com/shafiraaelivia1712/FlyingBird-Game" class="read-more">Open Project Three &rarr;</a>
+            </div>
+
+            <div class="chapter-card">
+                <span class="chapter-number">CHAPTER 04</span>
+                <h3>Aesthetic-Weather-Dashboard</h3>
+                <p class="chapter-desc">Sebuah Project Dashboard Cuaca yang Menyajikan Tampilan Estetika</p>
+                <a href="https://github.com/shafiraaelivia1712/Aesthetic-Weather-Dashboard" class="read-more">Open Project Four &rarr;</a>
+            </div>
+
+            <div class="chapter-card">
+                <span class="chapter-number">CHAPTER 05</span>
+                <h3>Terminal Wattpad</h3>
+                <p class="chapter-desc">Sebuah Project Terminal yang Berisi Informasi Mengenai Cerita Wattpad <i>Kilau dan Debu S1</i><div class=""></div></p>
+                <a href="https://github.com/shafiraaelivia1712/Terminal-Wattpad" class="read-more">Open Project Five &rarr;</a>
+            </div>
+
+            <div class="chapter-card">
+                <span class="chapter-number">CHAPTER 06</span>
+                <h3>Kumpulan Latihan Sekolah</h3>
+                <p class="chapter-desc">Sebuah Project Latihan Sekolah Sekolah yang Berisi Berbagai Latihan dan Soal Soal yang Ada di Sekolah.</p>
+                <a href="https://github.com/shafiraaelivia1712/Kumpulan-Latihan-Sekolah" class="read-more">Open Project Six &rarr;</a>
+            </div>
+
+    </section>
+
+    <footer style="position: fixed; bottom: 0; width: 100%;">
+        <p>&copy; 2026 Seraphina Author. All Rights Reserved.</p>
+    </footer>
+
+    <!-- ================= JAVASCRIPT UNTUK INTERAKSI MENU ================= -->
+    <script>
+        const openMenuBtn = document.getElementById('open-menu');
+        const closeMenuBtn = document.getElementById('close-menu');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+
+        // Fungsi untuk membuka menu sidebar
+        function openSidebar() {
+            sidebar.classList.add('active');
+            overlay.classList.add('active');
+        }
+
+        // Fungsi untuk menutup menu sidebar
+        function closeSidebar() {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        }
+
+        // Event listener saat tombol diklik
+        if(openMenuBtn && closeMenuBtn && sidebar && overlay) {
+            openMenuBtn.addEventListener('click', openSidebar);
+            closeMenuBtn.addEventListener('click', closeSidebar);
+            overlay.addEventListener('click', closeSidebar);
+        }
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>
